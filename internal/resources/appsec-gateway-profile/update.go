@@ -69,8 +69,8 @@ func UpdateCloudGuardAppSecGatewayProfileInputFromResourceData(d *schema.Resourc
 			upgradeTime.WeekDays = newUpgradeTimeWeekDays
 		}
 
-		if _, newUpgradeTime, hasChange := utils.MustGetChange[models.UpdateUpgradeTimeInput](d, "upgrade_time"); hasChange {
-			upgradeTime = newUpgradeTime
+		if _, newUpgradeTimeDays, hasChange := utils.GetChangeWithParse(d, "upgrade_time_days", utils.MustSchemaCollectionToSlice[int]); hasChange {
+			upgradeTime.Days = newUpgradeTimeDays
 		}
 
 		res.UpgradeTime = &upgradeTime

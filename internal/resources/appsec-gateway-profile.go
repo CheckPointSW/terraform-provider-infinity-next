@@ -143,7 +143,7 @@ func ResourceAppSecGatewayProfile() *schema.Resource {
 			},
 			"upgrade_time_days": {
 				Type:        schema.TypeSet,
-				Description: "The days of the month of the upgrade time schedule",
+				Description: "The days of the month for the upgrade schedule. If a selected date does not exist in a month, the upgrade is scheduled for the last day of that month.",
 				Optional:    true,
 				Elem: &schema.Schema{
 					Type: schema.TypeInt,

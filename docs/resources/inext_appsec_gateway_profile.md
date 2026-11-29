@@ -69,7 +69,7 @@ resource "inext_appsec_gateway_profile" "my-appsec-gateway-profile" {
 - `reverseproxy_upstream_timeout` (Number) Sets the reverse proxy upstream timeout in seconds
 - `upgrade_mode` (String) The upgrade mode of the profile: Automatic, Manual or Scheduled.
 The default is Automatic
-- `upgrade_time_days` (Set of Number) The days of the month of the upgrade time schedule
+- `upgrade_time_days` (Set of Number) The days of the month for the upgrade schedule. If a selected date does not exist in a month, the upgrade is scheduled for the last day of that month.
 - `upgrade_time_duration` (Number) The duration of the upgrade in hours
 - `upgrade_time_hour` (String) The hour of the upgrade time start, for example: 10:00 or 20:00
 - `upgrade_time_schedule_type` (String) The schedule type in case upgrade mode is scheduled: DaysInWeek, DaysInMonth or Daily
